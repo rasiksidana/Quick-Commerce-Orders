@@ -1,0 +1,31 @@
+{
+  "name": "quick-commerce-orders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Order backend for a quick-commerce store that never oversells",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:setup": "node db/setup.js",
+    "db:audit": "node db/audit.js",
+    "api": "node src/api/server.js",
+    "worker": "node src/worker/index.js",
+    "gateway": "node src/gateway/server.js",
+    "web:build": "npm --prefix web ci && npm --prefix web run build",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "load:strategies": "node load/strategies.js",
+    "load:flash": "node load/flash-sale.js",
+    "load:orders": "node load/throughput.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ioredis": "^6.2.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "autocannon": "^9.0.0"
+  }
+}
